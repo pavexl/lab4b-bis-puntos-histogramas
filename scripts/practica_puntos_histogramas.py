@@ -350,6 +350,61 @@ def main():
     #         - Guardar "hist_por_tipo_dia".
     # ------------------------------------------------------------------
 
+    # 1. Crear dos paneles para comparar los grupos
+    fig, axes = plt.subplots(
+        1, 2,
+        figsize=(10, 4),
+        sharex=True,
+        sharey=True
+    )
+
+    # 2. Definir los grupos y sus colores
+    grupos = ["Laborable", "Fin de semana"]
+    colores = [AZUL, ORO]
+
+    # 3. Crear un histograma para cada grupo
+    for ax, grupo, color in zip(axes, grupos, colores):
+
+        datos = ventas.loc[
+            ventas["tipo_dia"] == grupo,
+            "ventas"
+        ]
+
+        ax.hist(
+            datos,
+            bins=20,
+            range=limites,
+            color=color,
+            edgecolor="white"
+        )
+
+        # Marcar la mediana del grupo
+        mediana = datos.median()
+
+        ax.axvline(
+            mediana,
+            color="red",
+            linestyle="--",
+            linewidth=2,
+            label=f"Mediana: {mediana:,.1f} USD"
+        )
+
+        ax.set_title(f"{grupo} (n={len(datos)})")
+        ax.set_xlabel("Ventas diarias (USD)")
+        ax.legend()
+
+    # 4. Configurar los ejes generales
+    axes[0].set_ylabel("Días")
+
+    axes[0].set_xlim(0, 4000)
+
+    fig.suptitle(
+        "Distribución de ventas diarias por tipo de día"
+    )
+
+    # 5. Guardar el gráfico
+    guardar(fig, "hist_por_tipo_dia")
+
     # ------------------------------------------------------------------
     # TODO 8: verificación final
     #         - Imprime los conteos por bin para 10, 20 y 40
