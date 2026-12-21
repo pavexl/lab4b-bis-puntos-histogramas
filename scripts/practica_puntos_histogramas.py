@@ -109,6 +109,76 @@ def main():
     #         - Leyenda con la mediana; guardar "puntos_ventas_tienda".
     # ------------------------------------------------------------------
 
+    # 1. Ordenar las tiendas por mediana de mayor a menor
+    orden = (
+        ventas.groupby("tienda")["ventas"]
+        .median()
+        .sort_values(ascending=False)
+        .index.tolist()
+    )
+
+    # 2. Asignar una posición numérica a cada tienda
+    posicion = {tienda: i for i, tienda in enumerate(orden)}
+
+    x = ventas["tienda"].map(posicion).to_numpy(dtype=float)
+
+    # 3. Generar jitter reproducible
+    rng = np.random.default_rng(7)
+    jitter = rng.uniform(-0.16, 0.16, size=len(ventas))
+
+    # 4. Crear el gráfico de puntos
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    ax.scatter(
+        x + jitter,
+        ventas["ventas"],
+        s=30,
+        color=AZUL,
+        alpha=0.65,
+        edgecolor="white",
+        linewidth=0.4
+    )
+
+    # 5. Marcar la mediana de cada tienda
+    for i, tienda in enumerate(orden):
+
+        mediana = ventas.loc[
+            ventas["tienda"] == tienda, "ventas"
+        ].median()
+
+        ax.hlines(
+            mediana,
+            i - 0.22,
+            i + 0.22,
+            color=ORO,
+            linewidth=2.5
+        )
+
+    # 6. Configurar el gráfico
+    ax.set_xticks(range(len(orden)))
+    ax.set_xticklabels(orden)
+
+    ax.set_ylim(0, 4000)
+
+    ax.set_title("Ventas diarias por tienda")
+    ax.set_xlabel("Tienda")
+    ax.set_ylabel("Ventas diarias (USD)")
+
+    # 7. Agregar leyenda
+    ax.legend(
+        handles=[
+            Line2D(
+                [0], [0],
+                color=ORO,
+                linewidth=2.5,
+                label="Mediana"
+            )
+        ]
+    )
+
+    # 8. Guardar el gráfico
+    guardar(fig, "puntos_ventas_tienda")
+
     # ------------------------------------------------------------------
     # TODO 4: los mismos puntos, coloreados por tipo_dia
     #         - Un color por tipo de día (AZUL laborable, ORO fin de semana).
