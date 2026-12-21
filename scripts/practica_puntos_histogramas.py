@@ -34,13 +34,28 @@ def guardar(fig, nombre):
     fig.savefig(SALIDA / f"{nombre}.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
-
 def main():
+
     # ------------------------------------------------------------------
     # TODO 1: carga data/ventas_express.csv en `ventas`
     #         Imprime shape, dtypes y las primeras filas.
     #         Pista: pd.read_csv("data/ventas_express.csv")
     # ------------------------------------------------------------------
+
+    # Cargar el archivo CSV
+    ventas = pd.read_csv("data/ventas_express.csv")
+
+    # Consultar dimensiones
+    print("\n===== DIMENSIONES DEL DATASET =====")
+    print(ventas.shape)
+
+    # Consultar tipos de datos
+    print("\n===== TIPOS DE DATOS =====")
+    print(ventas.dtypes)
+
+    # Mostrar primeras filas
+    print("\n===== PRIMERAS FILAS =====")
+    print(ventas.head())
 
     # ------------------------------------------------------------------
     # TODO 2: tablas resumen por tienda y por tipo_dia
@@ -73,7 +88,32 @@ def main():
     #         - Título, xlabel "Ventas diarias (USD)", ylabel "Días", xlim (0, 4000).
     #         - Guardar "hist_bins10" y "hist_bins40".
     # ------------------------------------------------------------------
+    #Histograma
+    valores = ventas["ventas"]
+    limites = (valores.min(),valores.max()) #tupla
+    media, mediana = valores.mean(), valores.median()
+    for bins in("auto","sturges", "fd", "sqrt","rice","doane"):
+        fig, ax=plt.subplots(figsize=(7,4))
+        ax.hist(valores,bins=bins, range=limites, color="#6771C7",edgecolor="white")
+        ax.axvline(media,color="#872116",linestyle="dashdot",label=f"Media: {media:,.0f} USD")
+        ax.axvline(mediana,color="green",linestyle="dashed",label=f"Mediana: {mediana:,.0f} USD")
+        ax.legend()
+        ax.set_title(f"Distribucion de ventas diarias - {bins} bins")
+        ax.set_xlabel("Ventas Diarias (USD)")
+        ax.set_ylabel("Dias")
+        ax.set_xlim(0,4000)
 
+    fig, axes = plt.subplots(1,2,figsize=(9,4), sharex=True, sharey=True)
+    for ax, grupo, color in zip(axes,["Laborable","Fin de semana"],["#6771C7","#3FDE2F"]):
+        datos=ventas.loc[ventas["tipo_dia"]==grupo,"ventas"]
+        ax.hist(datos,bins="fd",range=limites,color=color,edgecolor="white")
+        ax.axvline(datos.mean(),color="#872116",linestyle="dashdot",label=f"Media: {datos.mean():,.0f} USD")
+        ax.legend()
+        ax.set_title(f"{grupo} (n={len(datos)})")
+        ax.set_xlabel("Ventas Diarias (USD)")
+    axes[0].set_ylabel("Dias")
+    axes[0].set_xlim(0,4000)
+    fig.suptitle("Ventas diarias por tipo de dia", fontsize=12)
     # ------------------------------------------------------------------
     # TODO 6: histograma elegido (20 intervalos) con media y mediana
     #         - ax.axvline para la media (línea sólida) y la mediana (discontinua).
