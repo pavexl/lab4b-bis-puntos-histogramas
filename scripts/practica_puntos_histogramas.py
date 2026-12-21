@@ -413,6 +413,57 @@ def main():
     #         - Confirma que hay 6 gráficos en figuras/.
     # ------------------------------------------------------------------
 
+    # 1. Imprimir los conteos por intervalo
+    print("\n===== CONTEOS POR INTERVALO =====")
+
+    for bins in [10, 20, 40]:
+        conteos, bordes = np.histogram(
+            valores,
+            bins=bins,
+            range=limites
+        )
+
+        print(f"\nHistograma de {bins} intervalos:")
+        print(conteos)
+
+        print("Total de observaciones:", conteos.sum())
+
+    # 2. Identificar las tres ventas más bajas
+    print("\n===== TRES VENTAS MÁS BAJAS =====")
+
+    ventas_bajas = ventas.nsmallest(3, "ventas")[
+        ["fecha", "tienda", "tipo_dia", "ventas"]
+    ]
+
+    print(ventas_bajas.to_string(index=False))
+
+    # 3. Identificar las tres ventas más altas
+    print("\n===== TRES VENTAS MÁS ALTAS =====")
+
+    ventas_altas = ventas.nlargest(3, "ventas")[
+        ["fecha", "tienda", "tipo_dia", "ventas"]
+    ]
+
+    print(ventas_altas.to_string(index=False))
+
+    # 4. Confirmar los seis gráficos generados
+    print("\n===== VERIFICACIÓN DE GRÁFICOS =====")
+
+    archivos = [
+        "puntos_ventas_tienda.png",
+        "puntos_ventas_tipo_dia.png",
+        "hist_bins10.png",
+        "hist_bins20.png",
+        "hist_bins40.png",
+        "hist_por_tipo_dia.png"
+    ]
+
+    for archivo in archivos:
+        existe = (SALIDA / archivo).exists()
+        print(f"{archivo}: {'OK' if existe else 'FALTA'}")
+
+    print("\nTotal de gráficos esperados:", len(archivos))
+
     print(f"Listo: revisa los gráficos en {SALIDA}/")
 
 
