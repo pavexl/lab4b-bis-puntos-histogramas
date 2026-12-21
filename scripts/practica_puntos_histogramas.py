@@ -247,7 +247,49 @@ def main():
     #         - Título, xlabel "Ventas diarias (USD)", ylabel "Días", xlim (0, 4000).
     #         - Guardar "hist_bins10" y "hist_bins40".
     # ------------------------------------------------------------------
-    
+
+    # 1. Seleccionar los valores de ventas
+    valores = ventas["ventas"]
+
+    # 2. Definir los límites comunes
+    limites = (valores.min(), valores.max())
+
+    # 3. Histograma de 10 intervalos
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    ax.hist(
+        valores,
+        bins=10,
+        range=limites,
+        color=AZUL,
+        edgecolor="white"
+    )
+
+    ax.set_title("Distribución de ventas diarias - 10 intervalos")
+    ax.set_xlabel("Ventas diarias (USD)")
+    ax.set_ylabel("Días")
+    ax.set_xlim(0, 4000)
+
+    guardar(fig, "hist_bins10")
+
+    # 4. Histograma de 40 intervalos
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    ax.hist(
+        valores,
+        bins=40,
+        range=limites,
+        color=ORO,
+        edgecolor="white"
+    )
+
+    ax.set_title("Distribución de ventas diarias - 40 intervalos")
+    ax.set_xlabel("Ventas diarias (USD)")
+    ax.set_ylabel("Días")
+    ax.set_xlim(0, 4000)
+
+    guardar(fig, "hist_bins40")
+
     # ------------------------------------------------------------------
     # TODO 6: histograma elegido (20 intervalos) con media y mediana
     #         - ax.axvline para la media (línea sólida) y la mediana (discontinua).
