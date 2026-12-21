@@ -297,6 +297,51 @@ def main():
     #         - Guardar "hist_bins20".
     # ------------------------------------------------------------------
 
+    # 1. Calcular la media y la mediana
+    media = valores.mean()
+    mediana = valores.median()
+
+    # 2. Crear el histograma de 20 intervalos
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    ax.hist(
+        valores,
+        bins=20,
+        range=limites,
+        color=AZUL,
+        edgecolor="white"
+    )
+
+    # 3. Representar la media
+    ax.axvline(
+        media,
+        color="red",
+        linestyle="-",
+        linewidth=2,
+        label=f"Media: {media:,.1f} USD"
+    )
+
+    # 4. Representar la mediana
+    ax.axvline(
+        mediana,
+        color=ORO,
+        linestyle="--",
+        linewidth=2,
+        label=f"Mediana: {mediana:,.1f} USD"
+    )
+
+    # 5. Configurar el gráfico
+    ax.set_title("Distribución de ventas diarias - 20 intervalos")
+    ax.set_xlabel("Ventas diarias (USD)")
+    ax.set_ylabel("Días")
+    ax.set_xlim(0, 4000)
+
+    # 6. Mostrar la leyenda
+    ax.legend()
+
+    # 7. Guardar el gráfico
+    guardar(fig, "hist_bins20")
+
     # ------------------------------------------------------------------
     # TODO 7: histograma por tipo de día (dos paneles)
     #         - fig, axes = plt.subplots(1, 2, sharex=True, sharey=True)
