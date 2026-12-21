@@ -186,38 +186,68 @@ def main():
     #         - Guardar "puntos_ventas_tipo_dia".
     # ------------------------------------------------------------------
 
+    # 1. Asignar colores según el tipo de día
+    colores = ventas["tipo_dia"].map({
+        "Laborable": AZUL,
+        "Fin de semana": ORO
+    })
+
+    # 2. Crear el gráfico de puntos
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    ax.scatter(
+        x + jitter,
+        ventas["ventas"],
+        s=30,
+        color=colores,
+        alpha=0.65,
+        edgecolor="white",
+        linewidth=0.4
+    )
+
+    # 3. Configurar los ejes
+    ax.set_xticks(range(len(orden)))
+    ax.set_xticklabels(orden)
+
+    ax.set_ylim(0, 4000)
+
+    ax.set_title("Ventas diarias por tienda y tipo de día")
+    ax.set_xlabel("Tienda")
+    ax.set_ylabel("Ventas diarias (USD)")
+
+    # 4. Agregar leyenda
+    ax.legend(
+        handles=[
+            Line2D(
+                [0], [0],
+                marker="o",
+                color="w",
+                markerfacecolor=AZUL,
+                markersize=8,
+                label="Laborable"
+            ),
+            Line2D(
+                [0], [0],
+                marker="o",
+                color="w",
+                markerfacecolor=ORO,
+                markersize=8,
+                label="Fin de semana"
+            )
+        ],
+        title="Tipo de día"
+    )
+
+    # 5. Guardar el gráfico
+    guardar(fig, "puntos_ventas_tipo_dia")
+
     # ------------------------------------------------------------------
     # TODO 5: histogramas de 10 y 40 intervalos
     #         - Mismos límites en los dos: range=(ventas.min(), ventas.max()).
     #         - Título, xlabel "Ventas diarias (USD)", ylabel "Días", xlim (0, 4000).
     #         - Guardar "hist_bins10" y "hist_bins40".
     # ------------------------------------------------------------------
-    #Histograma
-    valores = ventas["ventas"]
-    limites = (valores.min(),valores.max()) #tupla
-    media, mediana = valores.mean(), valores.median()
-    for bins in("auto","sturges", "fd", "sqrt","rice","doane"):
-        fig, ax=plt.subplots(figsize=(7,4))
-        ax.hist(valores,bins=bins, range=limites, color="#6771C7",edgecolor="white")
-        ax.axvline(media,color="#872116",linestyle="dashdot",label=f"Media: {media:,.0f} USD")
-        ax.axvline(mediana,color="green",linestyle="dashed",label=f"Mediana: {mediana:,.0f} USD")
-        ax.legend()
-        ax.set_title(f"Distribucion de ventas diarias - {bins} bins")
-        ax.set_xlabel("Ventas Diarias (USD)")
-        ax.set_ylabel("Dias")
-        ax.set_xlim(0,4000)
-
-    fig, axes = plt.subplots(1,2,figsize=(9,4), sharex=True, sharey=True)
-    for ax, grupo, color in zip(axes,["Laborable","Fin de semana"],["#6771C7","#3FDE2F"]):
-        datos=ventas.loc[ventas["tipo_dia"]==grupo,"ventas"]
-        ax.hist(datos,bins="fd",range=limites,color=color,edgecolor="white")
-        ax.axvline(datos.mean(),color="#872116",linestyle="dashdot",label=f"Media: {datos.mean():,.0f} USD")
-        ax.legend()
-        ax.set_title(f"{grupo} (n={len(datos)})")
-        ax.set_xlabel("Ventas Diarias (USD)")
-    axes[0].set_ylabel("Dias")
-    axes[0].set_xlim(0,4000)
-    fig.suptitle("Ventas diarias por tipo de dia", fontsize=12)
+    
     # ------------------------------------------------------------------
     # TODO 6: histograma elegido (20 intervalos) con media y mediana
     #         - ax.axvline para la media (línea sólida) y la mediana (discontinua).
