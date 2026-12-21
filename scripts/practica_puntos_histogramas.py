@@ -64,6 +64,40 @@ def main():
     #         Pista: ventas.groupby("tienda")["ventas"].agg([...])
     # ------------------------------------------------------------------
 
+    # Tabla resumen por tienda
+    resumen_tienda = (
+        ventas.groupby("tienda")["ventas"]
+        .agg(["count", "mean", "median", "std", "min", "max"])
+        .round(1)
+        .sort_values("median", ascending=False)
+    )
+
+    print("\n===== RESUMEN POR TIENDA =====")
+    print(resumen_tienda)
+
+    # Tabla resumen por tipo de día
+    resumen_tipo_dia = (
+        ventas.groupby("tipo_dia")["ventas"]
+        .agg(["count", "mean", "median", "std", "min", "max"])
+        .round(1)
+    )
+
+    print("\n===== RESUMEN POR TIPO DE DÍA =====")
+    print(resumen_tipo_dia)
+
+    # Verificar cantidad de registros
+    print("\n===== VERIFICACIÓN DE REGISTROS =====")
+    print("Total de registros:", len(ventas))
+    print("\nRegistros por tienda:")
+    print(ventas["tienda"].value_counts())
+
+    print("\nRegistros por tipo de día:")
+    print(ventas["tipo_dia"].value_counts())
+
+    # Verificar valores faltantes
+    print("\n===== VALORES FALTANTES =====")
+    print(ventas.isnull().sum())
+
     # ------------------------------------------------------------------
     # TODO 3: gráfico de puntos por tienda
     #         - Ordena las tiendas por mediana descendente.
