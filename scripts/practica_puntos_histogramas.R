@@ -120,6 +120,36 @@ print(levels(ventas$tipo_dia))
 #         - Guardar "puntos_ventas_tienda".
 # ---------------------------------------------------------------------------
 
+# Fijar semilla para que el jitter sea reproducible
+set.seed(123)
+
+# Crear gráfico de puntos por tienda
+puntos_tienda <- ggplot(ventas, aes(x = tienda, y = ventas)) +
+  geom_jitter(
+    width = 0.16,
+    height = 0,
+    alpha = 0.65,
+    color = AZUL
+  ) +
+  stat_summary(
+    fun = median,
+    fun.min = median,
+    fun.max = median,
+    geom = "errorbar",
+    width = 0.5,
+    color = ORO
+  ) +
+  labs(
+    title = "Distribución de ventas diarias por tienda",
+    x = "Tienda",
+    y = "Ventas diarias (USD)"
+  ) +
+  coord_cartesian(ylim = c(0, 4000)) +
+  theme_minimal()
+
+# Guardar gráfico
+guardar(puntos_tienda, "puntos_ventas_tienda")
+
 # ---------------------------------------------------------------------------
 # TODO 5: los mismos puntos, coloreados por tipo_dia
 #         - aes(color = tipo_dia) + scale_color_manual(values = c("Laborable" = AZUL,
