@@ -45,11 +45,53 @@ head(ventas)
 #         Pista: group_by(...) |> summarise(n = n(), media = mean(ventas), ...)
 # ---------------------------------------------------------------------------
 
+# Tabla resumen por tienda
+resumen_tienda <- ventas |>
+  group_by(tienda) |>
+  summarise(
+    n = n(),
+    media = mean(ventas),
+    mediana = median(ventas),
+    desv = sd(ventas),
+    minimo = min(ventas),
+    maximo = max(ventas),
+    .groups = "drop"
+  )
+
+# Tabla resumen por tipo de día
+resumen_tipo <- ventas |>
+  group_by(tipo_dia) |>
+  summarise(
+    n = n(),
+    media = mean(ventas),
+    mediana = median(ventas),
+    desv = sd(ventas),
+    minimo = min(ventas),
+    maximo = max(ventas),
+    .groups = "drop"
+  )
+
+# Mostrar las tablas
+cat("\nResumen de ventas por tienda:\n")
+print(resumen_tienda)
+
+cat("\nResumen de ventas por tipo de día:\n")
+print(resumen_tipo)
+
+# Verificar cantidades de registros
+cat("\nCantidad total de registros:", nrow(ventas), "\n")
+cat("\nRegistros por tienda:\n")
+print(count(ventas, tienda))
+
+cat("\nRegistros por tipo de día:\n")
+print(count(ventas, tipo_dia))
+
 # ---------------------------------------------------------------------------
 # TODO 3: ordena las tiendas por mediana descendente y conviértelas en factor.
 #         Pista: levels = resumen_tienda$tienda (después de arrange(desc(mediana)))
 #         Convierte tipo_dia en factor con niveles c("Laborable", "Fin de semana").
 # ---------------------------------------------------------------------------
+
 
 # ---------------------------------------------------------------------------
 # TODO 4: gráfico de puntos por tienda
