@@ -158,6 +158,37 @@ guardar(puntos_tienda, "puntos_ventas_tienda")
 #         - Guardar "puntos_ventas_tipo_dia".
 # ---------------------------------------------------------------------------
 
+# Fijar semilla para reproducir la separación de los puntos
+set.seed(123)
+
+# Crear gráfico de puntos por tipo de día
+puntos_tipo_dia <- ggplot(
+  ventas,
+  aes(x = tienda, y = ventas, color = tipo_dia)
+) +
+  geom_jitter(
+    width = 0.16,
+    height = 0,
+    alpha = 0.65
+  ) +
+  scale_color_manual(
+    values = c(
+      "Laborable" = AZUL,
+      "Fin de semana" = ORO
+    )
+  ) +
+  labs(
+    title = "Ventas diarias por tienda según tipo de día",
+    x = "Tienda",
+    y = "Ventas diarias (USD)",
+    color = "Tipo de día"
+  ) +
+  coord_cartesian(ylim = c(0, 4000)) +
+  theme_minimal()
+
+# Guardar gráfico
+guardar(puntos_tipo_dia, "puntos_ventas_tipo_dia")
+
 # ---------------------------------------------------------------------------
 # TODO 6: histogramas de 10 y 40 intervalos
 #         - geom_histogram(bins = b, boundary = limites[1], fill = AZUL, color = "white")
