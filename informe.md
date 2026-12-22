@@ -104,13 +104,13 @@ Las ventas del piloto presentan dos comportamientos diferenciados: los fines de 
 
 ## Checklist antes de entregar
 
-- [ ] Las verificaciones cierran en 120, 30 por tienda y 80/40 por tipo.
-- [ ] La tabla resumen tiene n, media, mediana, desviación, mínimo y máximo.
-- [ ] Los puntos muestran **una observación por día**, no promedios.
-- [ ] El jitter es pequeño y no inventa categorías.
-- [ ] Los tres histogramas usan los mismos límites.
-- [ ] Los bins elegidos están justificados con los conteos.
-- [ ] El histograma por tipo de día usa los mismos bins y escala en ambos paneles.
-- [ ] Hay tres días atípicos con fecha y explicación plausible.
-- [ ] Cada gráfico tiene 2–3 líneas de interpretación con cifras.
-- [ ] El código corre desde la raíz del repositorio y guarda los gráficos en `figuras/`.
+- [x] Las verificaciones cierran en 120, 30 por tienda y 80/40 por tipo.
+- [x] La tabla resumen tiene n, media, mediana, desviación, mínimo y máximo.
+- [x] Los puntos muestran **una observación por día**, no promedios.
+- [x] El jitter es pequeño y no inventa categorías.
+- [x] Los tres histogramas usan los mismos límites.
+- [x] Los bins elegidos están justificados con los conteos.
+- [x] El histograma por tipo de día usa los mismos bins y escala en ambos paneles.
+- [x] Hay tres días atípicos con fecha y explicación plausible.
+- [x] Cada gráfico tiene 2–3 líneas de interpretación con cifras.
+- [x] El código corre desde la raíz del repositorio y guarda los gráficos en `figuras/`.
