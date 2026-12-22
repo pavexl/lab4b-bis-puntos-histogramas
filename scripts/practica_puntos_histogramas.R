@@ -91,7 +91,24 @@ print(count(ventas, tipo_dia))
 #         Pista: levels = resumen_tienda$tienda (después de arrange(desc(mediana)))
 #         Convierte tipo_dia en factor con niveles c("Laborable", "Fin de semana").
 # ---------------------------------------------------------------------------
+# Ordenar las tiendas por mediana descendente
+resumen_tienda <- resumen_tienda |>
+  arrange(desc(mediana))
 
+# Convertir las variables en factores
+ventas <- ventas |>
+  mutate(
+    tienda = factor(tienda, levels = resumen_tienda$tienda),
+    tipo_dia = factor(tipo_dia,
+                      levels = c("Laborable", "Fin de semana"))
+  )
+
+# Verificar el orden de las categorías
+cat("\nOrden de las tiendas según su mediana:\n")
+print(levels(ventas$tienda))
+
+cat("\nOrden de los tipos de día:\n")
+print(levels(ventas$tipo_dia))
 
 # ---------------------------------------------------------------------------
 # TODO 4: gráfico de puntos por tienda
