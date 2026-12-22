@@ -349,4 +349,53 @@ guardar(
 #         - Confirma que hay 6 gráficos en figuras/.
 # ---------------------------------------------------------------------------
 
+# Conteos por intervalo de los histogramas
+cat("\nConteos por intervalo: 10 bins\n")
+conteos_10 <- hist(ventas$ventas, breaks = 10, plot = FALSE)
+print(conteos_10$counts)
+
+cat("\nConteos por intervalo: 20 bins\n")
+conteos_20 <- hist(ventas$ventas, breaks = 20, plot = FALSE)
+print(conteos_20$counts)
+
+cat("\nConteos por intervalo: 40 bins\n")
+conteos_40 <- hist(ventas$ventas, breaks = 40, plot = FALSE)
+print(conteos_40$counts)
+
+# Verificar que todos los conteos sumen 120 registros
+cat("\nTotal de observaciones por histograma:\n")
+cat("10 bins:", sum(conteos_10$counts), "\n")
+cat("20 bins:", sum(conteos_20$counts), "\n")
+cat("40 bins:", sum(conteos_40$counts), "\n")
+
+# Obtener los tres valores más bajos
+cat("\nTres ventas más bajas:\n")
+ventas_bajas <- ventas |>
+  arrange(ventas) |>
+  select(fecha, tienda, tipo_dia, ventas) |>
+  slice_head(n = 3)
+
+print(ventas_bajas)
+
+# Obtener los tres valores más altos
+cat("\nTres ventas más altas:\n")
+ventas_altas <- ventas |>
+  arrange(desc(ventas)) |>
+  select(fecha, tienda, tipo_dia, ventas) |>
+  slice_head(n = 3)
+
+print(ventas_altas)
+
+# Verificar la cantidad de gráficos generados
+graficos <- list.files(
+  "figuras",
+  pattern = "\\.png$",
+  full.names = TRUE
+)
+
+cat("\nCantidad de gráficos en figuras/:",
+    length(graficos), "\n")
+
+print(basename(graficos))
+
 cat("Listo: revisa los gráficos en figuras/\n")
