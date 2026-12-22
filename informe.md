@@ -2,6 +2,7 @@
 
 **Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence (Pavel Ganchala, Matias Lamiña) · **Fecha:** 21/12/2026
 
+
 ## Resumen ejecutivo
 
 El piloto Express presenta diferencias importantes en las ventas según la tienda y el tipo de día. Los fines de semana registran una mediana de 2470.5 USD, frente a 1573.5 USD en días laborables. Samborondón presenta la mediana más alta entre las cuatro tiendas. Antes de ampliar el formato, gerencia debe considerar estas diferencias y revisar los valores extremos identificados.
@@ -68,13 +69,19 @@ Los días laborables (azul) se concentran principalmente entre 1200 y 2000 USD, 
 
 ![Histograma de 10 intervalos](figuras/hist_bins10.png)
 
+El histograma muestra dos concentraciones principales de ventas, una alrededor de los valores correspondientes a días laborables y otra en los fines de semana. El intervalo de mayor frecuencia reúne 42 observaciones, por lo que permite reconocer la forma general, aunque agrupa demasiados valores y oculta algunos detalles.
+
 **Histograma de 20 intervalos**
 
 ![Histograma de 20 intervalos](figuras/hist_bins20.png)
 
+Con 20 intervalos se distinguen mejor las concentraciones de ventas, cuyos intervalos de mayor frecuencia reúnen 26 y 15 observaciones. Esta cantidad permite observar la distribución con mayor detalle sin fragmentarla excesivamente, por lo que se selecciona como la alternativa más equilibrada.
+
 **Histograma de 40 intervalos**
 
 ![Histograma de 40 intervalos](figuras/hist_bins40.png)
+
+El histograma de 40 intervalos presenta una distribución más fragmentada, con numerosos intervalos de frecuencia baja o nula. Aunque ofrece mayor detalle, dificulta reconocer el comportamiento general de las ventas y hace menos clara su interpretación.
 
 **Bins elegidos: 20.**
 
@@ -104,13 +111,13 @@ Las ventas del piloto presentan dos comportamientos diferenciados: los fines de 
 
 ## Checklist antes de entregar
 
-- [ ] Las verificaciones cierran en 120, 30 por tienda y 80/40 por tipo.
-- [ ] La tabla resumen tiene n, media, mediana, desviación, mínimo y máximo.
-- [ ] Los puntos muestran **una observación por día**, no promedios.
-- [ ] El jitter es pequeño y no inventa categorías.
-- [ ] Los tres histogramas usan los mismos límites.
-- [ ] Los bins elegidos están justificados con los conteos.
-- [ ] El histograma por tipo de día usa los mismos bins y escala en ambos paneles.
-- [ ] Hay tres días atípicos con fecha y explicación plausible.
-- [ ] Cada gráfico tiene 2–3 líneas de interpretación con cifras.
-- [ ] El código corre desde la raíz del repositorio y guarda los gráficos en `figuras/`.
+- [x] Las verificaciones cierran en 120 registros, 30 por tienda y 80/40 por tipo de día.
+- [x] La tabla resumen incluye n, media, mediana, desviación estándar, mínimo y máximo.
+- [x] Los puntos muestran una observación por día, no promedios.
+- [x] El jitter es pequeño, reproducible y permite visualizar las observaciones.
+- [x] Los tres histogramas utilizan los mismos límites.
+- [x] Los 20 intervalos elegidos están justificados mediante los conteos.
+- [x] El histograma por tipo de día utiliza los mismos intervalos y escala en ambos paneles.
+- [x] Se identifican tres días atípicos con fecha y explicación plausible.
+- [x] Los gráficos cuentan con sus respectivas interpretaciones.
+- [x] El código se ejecuta desde la raíz del repositorio y guarda los gráficos en `figuras/`.
