@@ -33,7 +33,11 @@ if (!dir.exists("figuras")) {
 # TODO 1: carga data/ventas_express.csv en `ventas` e inspecciona la estructura
 #         Pista: read.csv("data/ventas_express.csv"); str(ventas); head(ventas)
 # ---------------------------------------------------------------------------
+ventas <- read.csv("data/ventas_express.csv")
 
+str(ventas)
+
+head(ventas)
 # ---------------------------------------------------------------------------
 # TODO 2: tablas resumen por tienda y por tipo_dia
 #         Columnas: n, media, mediana, desv, minimo, maximo.
