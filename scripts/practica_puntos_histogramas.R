@@ -289,6 +289,59 @@ guardar(hist_20, "hist_bins20")
 #         - Guardar "hist_por_tipo_dia" (width = 9.2, height = 4).
 # ---------------------------------------------------------------------------
 
+# Calcular la mediana de ventas por tipo de día
+medianas_tipo <- ventas |>
+  group_by(tipo_dia) |>
+  summarise(
+    mediana = median(ventas),
+    .groups = "drop"
+  )
+
+# Crear histograma por tipo de día
+hist_tipo_dia <- ggplot(
+  ventas,
+  aes(x = ventas, fill = tipo_dia)
+) +
+  geom_histogram(
+    bins = 20,
+    boundary = limites[1],
+    color = "white"
+  ) +
+  geom_vline(
+    data = medianas_tipo,
+    aes(xintercept = mediana),
+    color = ORO,
+    linewidth = 1,
+    linetype = "dashed",
+    inherit.aes = FALSE
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Laborable" = AZUL,
+      "Fin de semana" = ORO
+    )
+  ) +
+  facet_wrap(~ tipo_dia, ncol = 2) +
+  labs(
+    title = "Distribución de ventas según tipo de día",
+    x = "Ventas diarias (USD)",
+    y = "Frecuencia",
+    fill = "Tipo de día"
+  ) +
+  coord_cartesian(
+    xlim = c(0, 4000),
+    ylim = c(0, 30)
+  ) +
+  theme_minimal()
+
+# Guardar gráfico
+guardar(
+  hist_tipo_dia,
+  "hist_por_tipo_dia",
+  width = 9.2,
+  height = 4
+)
+
 # ---------------------------------------------------------------------------
 # TODO 9: verificación final
 #         - Imprime los conteos por bin para 10, 20 y 40 con hist(..., plot = FALSE).
