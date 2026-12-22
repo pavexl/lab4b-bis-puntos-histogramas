@@ -245,6 +245,41 @@ guardar(hist_40, "hist_bins40")
 #         - Guardar "hist_bins20".
 # ---------------------------------------------------------------------------
 
+# Calcular la media y la mediana de las ventas
+media <- mean(ventas$ventas)
+mediana <- median(ventas$ventas)
+
+# Crear histograma de 20 intervalos
+hist_20 <- ggplot(ventas, aes(x = ventas)) +
+  geom_histogram(
+    bins = 20,
+    boundary = limites[1],
+    fill = AZUL,
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = media,
+    color = ORO,
+    linewidth = 1
+  ) +
+  geom_vline(
+    xintercept = mediana,
+    color = "red",
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  labs(
+    title = "Distribución de ventas diarias: 20 intervalos",
+    subtitle = "Línea dorada: media | Línea roja discontinua: mediana",
+    x = "Ventas diarias (USD)",
+    y = "Frecuencia"
+  ) +
+  coord_cartesian(xlim = c(0, 4000)) +
+  theme_minimal()
+
+# Guardar histograma
+guardar(hist_20, "hist_bins20")
+
 # ---------------------------------------------------------------------------
 # TODO 8: histograma por tipo de día (dos paneles)
 #         - aes(x = ventas, fill = tipo_dia) + geom_histogram(bins = 20, ...)
