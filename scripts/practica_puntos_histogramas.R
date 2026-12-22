@@ -25,6 +25,9 @@ guardar <- function(p, nombre, width = 7, height = 4.2) {
 
 # TODO 0: crea la carpeta figuras/ si no existe.
 #         Pista: dir.create("figuras", showWarnings = FALSE)
+if (!dir.exists("figuras")) {
+  dir.create("figuras", showWarnings = FALSE)
+}
 
 # ---------------------------------------------------------------------------
 # TODO 1: carga data/ventas_express.csv en `ventas` e inspecciona la estructura
